@@ -1,0 +1,1660 @@
+
+
+/* Google Font Fallback */
+:root {
+    --christmas-red: #C62828;
+    --forest-green: #14532D;
+    --deep-green: #10251B;
+    --gold: #F5C542;
+    --snow-white: #FFFFFF;
+    --light-snow: #F8FAFC;
+    --text-dark: #1F2937;
+    --text-light: #64748B;
+    --deep-navy: #10251B;
+    --text-color: #64748B;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --container-width: 1200px;
+    --section-padding: 100px 0;
+
+    --transition: all 0.3s ease;
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.10);
+}
+
+/* =========================================
+   RESET AND GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--snow-white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+body,
+button,
+input {
+    font-family: var(--font-body);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: var(--section-padding);
+}
+
+section {
+    position: relative;
+}
+
+/* =========================================
+   COMMON SECTION HEADING
+========================================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 60px;
+}
+
+.section-subtitle {
+    display: inline-block;
+    color: var(--christmas-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--deep-green);
+    margin-bottom: 18px;
+}
+
+.section-heading h2 span {
+    color: var(--christmas-red);
+}
+
+.section-heading p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+/* =========================================
+   COMMON BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--christmas-red);
+    color: var(--snow-white);
+    box-shadow: 0 8px 20px rgba(198, 40, 40, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: #A91F1F;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(198, 40, 40, 0.35);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--snow-white);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--deep-green);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   ACCESSIBILITY AND FOCUS
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+::selection {
+    background-color: var(--christmas-red);
+    color: var(--snow-white);
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(16, 37, 27, 0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245, 197, 66, 0.15);
+    transition: var(--transition);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--snow-white);
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.logo > i {
+    color: var(--gold);
+    font-size: 25px;
+}
+
+.logo-highlight {
+    color: var(--gold);
+}
+
+.logo small {
+    font-family: var(--font-body);
+    font-size: 10px;
+    color: var(--gold);
+    border: 1px solid rgba(245, 197, 66, 0.5);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Navigation Links */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-menu a {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* Mobile Menu Button */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--snow-white);
+    font-size: 23px;
+    padding: 8px;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 750px;
+    min-height: 100svh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        url("../images/decorations/christmas-hero.jpg")
+        center center / cover no-repeat,
+        var(--deep-green);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 28, 20, 0.82),
+            rgba(9, 28, 20, 0.42),
+            rgba(9, 28, 20, 0.72)
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    padding-top: 80px;
+    animation: heroFadeIn 1.2s ease both;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.hero-tag i {
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(43px, 7vw, 82px);
+    line-height: 1.15;
+    color: var(--snow-white);
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero-content > p {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-content .btn {
+    min-width: 205px;
+}
+
+.hero-decoration {
+    margin-top: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    color: rgba(245, 197, 66, 0.75);
+}
+
+.hero-decoration i {
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+.hero-decoration i:nth-child(2) {
+    font-size: 22px;
+    animation-delay: 0.5s;
+}
+
+.hero-decoration i:nth-child(3) {
+    animation-delay: 1s;
+}
+
+/* Hero Bottom Text */
+
+.hero-bottom {
+    position: absolute;
+    bottom: 28px;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-bottom i {
+    color: var(--gold);
+    animation: bounceDown 1.5s infinite;
+}
+
+/* Hero Animations */
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@keyframes bounceDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* ==============================
+   ABOUT CHRISTMAS SECTION
+============================== */
+
+.about {
+    background:
+    linear-gradient(
+        rgba(248, 250, 252, 0.75),
+        rgba(248, 250, 252, 0.75)
+    ),
+    url("../images/decorations/about.jpg")
+    center center / cover no-repeat;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: block;
+}
+
+.image-decoration {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 4px solid var(--gold);
+    border-radius: 20px;
+    bottom: -18px;
+    right: -18px;
+    z-index: -1;
+}
+
+.about-text {
+    color: var(--deep-green);
+}
+
+.about-label {
+    display: inline-block;
+    color: var(--christmas-red);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.about-text h3 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    color: var(--forest-green);
+}
+
+.about-text p {
+    color: var(--deep-navy);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.about-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--forest-green);
+}
+
+.about-feature i {
+    color: var(--christmas-red);
+    font-size: 20px;
+}
+
+/* ==============================
+   CHRISTMAS COUNTDOWN SECTION
+============================== */
+
+.countdown {
+    background:var(--forest-green);
+    color:war(--snow-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.countdown .section-title {
+    color: var(--gold);
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 45px;
+}
+
+.countdown-box {
+    width: 145px;
+    padding: 28px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+}
+
+.countdown-box:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.countdown-box span {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-box p {
+    font-size: 14px;
+    color: var(--snow-white);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.countdown-message {
+    margin-top: 35px;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* ==============================
+   CHRISTMAS GALLERY SECTION
+============================== */
+
+.gallery-section {
+    background: #f8fafc;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    background: var(--forest-green);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 37, 27, 0.45);
+    opacity: 0;
+    transition: var(--transition);
+    flex-direction: column;
+    gap: 10px;
+    color: var(--snow-white);
+    text-align: center;
+    padding: 20px;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+.gallery-view {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--deep-navy);
+    font-size: 20px;
+    cursor: pointer;
+    transform: translateY(15px);
+    transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-view {
+    transform: translateY(0);
+}
+
+.gallery-view:hover {
+    background: var(--christmas-red);
+    color: var(--snow-white);
+}
+
+/* ==============================
+   CHRISTMAS WISHES SECTION
+============================== */
+
+.wishes-section {
+    background:
+    linear-gradient(
+        rgba(248, 250, 252, 0.20),
+        rgba(248, 250, 252, 0.20)
+    ),
+    url("../images/decorations/wishes.jpg")
+    center center / cover no-repeat;
+
+    text-align: center;
+}
+
+.wishes-content {
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding: 55px 35px;
+    background: linear-gradient(
+        135deg,
+        var(--forest-green),
+        var(--deep-navy)
+    );
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.wishes-content::before,
+.wishes-content::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    font-size: 65px;
+    opacity: 0.25;
+}
+
+.wishes-content::before {
+    top: 15px;
+    left: 25px;
+}
+
+.wishes-content::after {
+    bottom: 15px;
+    right: 25px;
+}
+
+.wishes-icon {
+    font-size: 42px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.wish-display {
+    color: var(--snow-white);
+    font-family: var(--font-heading);
+    font-size: 25px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    min-height: 85px;
+}
+
+.wishes-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.wishes-buttons .btn {
+    border: 2px solid var(--gold);
+}
+
+.wishes-buttons .btn-primary {
+    background: var(--gold);
+    color: var(--deep-navy);
+}
+
+.wishes-buttons .btn-primary:hover {
+    background: var(--christmas-red);
+    border-color: var(--christmas-red);
+    color: var(--snow-white);
+}
+
+.wishes-buttons .btn-outline {
+    background: transparent;
+    color: var(--snow-white);
+}
+
+.wishes-buttons .btn-outline:hover {
+    background: var(--snow-white);
+    color: var(--forest-green);
+}
+
+/* ==============================
+   FOOTER SECTION
+============================== */
+
+.footer {
+    background: var(--deep-navy);
+    color: var(--snow-white);
+    padding: 65px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 45px;
+    margin-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.footer-description {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.footer h4 {
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+    padding-left: 6px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-socials a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: var(--snow-white);
+    transition: var(--transition);
+}
+
+.footer-socials a:hover {
+    background: var(--christmas-red);
+    border-color: var(--christmas-red);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 22px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-bottom span {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* ==============================
+   BACK TO TOP BUTTON
+============================== */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--christmas-red);
+    color: var(--snow-white);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: var(--transition);
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--gold);
+    color: var(--deep-navy);
+    transform: translateY(-5px);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+/* Tablets */
+@media (max-width: 992px) {
+
+    :root {
+        --section-padding: 75px;
+    }
+
+    .about-content {
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 380px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+
+    .countdown{
+        gap:12px;
+    }
+
+    .countdown-box{
+        width:calc(25%-12px);
+        padding:22px 8px;
+    }
+
+    .countdown-box span{
+        font-size: 34px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+
+    :root {
+        --section-padding: 65px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--deep-navy);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 10px 20px 20px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: var(--transition);
+    }
+
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-menu a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 14px;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-content h1 {
+        font-size: 46px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image {
+        max-width: 550px;
+        margin: 0 auto;
+        width: calc(100% - 18px);
+    }
+
+    .about-text h3 {
+        font-size: 28px;
+    }
+
+    .countdown-timer {
+        gap: 12px;
+    }
+
+    .countdown-box {
+        width: 125px;
+        padding: 22px 10px;
+    }
+
+    .countdown-box span {
+        font-size: 34px;
+    }
+
+    .gallery-grid {
+        gap: 15px;
+    }
+
+    .gallery-item {
+        height: 230px;
+    }
+
+    .wishes-content {
+        padding: 45px 22px;
+    }
+
+    .wish-display {
+        font-size: 21px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown-timer {
+        gap: 10px;
+    }
+
+    .countdown-box {
+        width: calc(50% - 10px);
+        max-width: 145px;
+        padding: 18px 8px;
+    }
+
+    .countdown-box span {
+        font-size: 30px;
+    }
+
+    .countdown-box p {
+        font-size: 11px;
+    }
+
+    .countdown-message {
+        font-size: 20px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 250px;
+    }
+
+    .wishes-content {
+        padding: 40px 18px;
+    }
+
+    .wish-display {
+        font-size: 19px;
+    }
+
+    .wishes-buttons {
+        flex-direction: column;
+    }
+
+    .wishes-buttons .btn {
+        width: 100%;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+    .footer-description {
+        margin: 0 auto;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* ==============================
+   SNOWFALL ANIMATION
+============================== */
+
+.snow-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: #ffffff;
+    user-select: none;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(750px) rotate(360deg);
+    }
+}
+
+/* ==============================
+   HEADER SCROLL EFFECT
+============================== */
+
+.header.scrolled {
+    background: rgba(16, 37, 27, 0.97);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ==============================
+   GALLERY LIGHTBOX
+============================== */
+
+#lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 2000;
+}
+
+#lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#lightbox-image {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--christmas-red);
+    color: var(--snow-white);
+    font-size: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#lightbox-close:hover {
+    background: var(--gold);
+    color: var(--deep-navy);
+    transform: rotate(90deg);
+}
+
+@media (max-width: 480px) {
+    #lightbox {
+        padding: 15px;
+    }
+
+    #lightbox-image {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    #lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* ==============================
+   ANIMATED CHRISTMAS LIGHTS
+============================== */
+
+.header {
+    position: relative;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    pointer-events: none;
+    z-index: 5;
+
+    background-image:
+        radial-gradient(circle, #ff3333 0 4px, transparent 5px),
+        radial-gradient(circle, #f5c542 0 4px, transparent 5px),
+        radial-gradient(circle, #38bdf8 0 4px, transparent 5px),
+        radial-gradient(circle, #22c55e 0 4px, transparent 5px);
+
+    background-size: 84px 14px;
+    background-position:
+        0 0,
+        21px 0,
+        42px 0,
+        63px 0;
+
+    background-repeat: repeat-x;
+    animation: christmasLights 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes christmasLights {
+    0% {
+        opacity: 0.55;
+        filter: brightness(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+/* ==============================
+   COUNTDOWN LAYOUT FIX
+============================== */
+
+.countdown-section {
+    background: var(--forest-green);
+    color: var(--snow-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.countdown-section .section-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.countdown-section .section-heading h2 {
+    color: var(--snow-white);
+}
+
+.countdown-section .section-heading h2 span {
+    color: var(--gold);
+}
+
+.countdown-section .section-heading p {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 45px;
+}
+
+.countdown-box {
+    width: 145px;
+    padding: 28px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+}
+
+.countdown-box:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.countdown-box span {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-box small {
+    display: block;
+    font-size: 14px;
+    color: var(--snow-white);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.countdown-section .countdown-message {
+    margin-top: 35px;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .countdown {
+        gap: 12px;
+    }
+
+    .countdown-box {
+        width: calc(50% - 12px);
+        max-width: 145px;
+        padding: 20px 10px;
+    }
+
+    .countdown-box span {
+        font-size: 32px;
+    }
+}
+
+/* ==============================
+   CHRISTMAS FOOTER DESIGN FIX
+============================== */
+
+.footer {
+    background: #10251B;
+    color: #FFFFFF;
+    padding: 70px 0 25px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+/* Footer Brand */
+
+.footer-brand .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-brand .logo i {
+    color: #F5C542;
+}
+
+.footer-brand .logo-highlight {
+    color: #F5C542;
+}
+
+.footer-brand .logo small {
+    color: #F5C542;
+    font-size: 13px;
+}
+
+.footer-brand p {
+    color: #D1D5DB;
+    line-height: 1.9;
+    max-width: 350px;
+    margin-top: 12px;
+}
+
+/* Footer Links and Social Headings */
+
+.footer-links h3,
+.footer-social h3 {
+    color: #F5C542;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* Quick Links */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.footer-links a {
+    color: #E5E7EB;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #F5C542;
+    transform: translateX(6px);
+}
+
+/* Social Icons */
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background: #C62828;
+    border-color: #C62828;
+    color: #FFFFFF;
+    transform: translateY(-5px);
+}
+
+/* Footer Bottom */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #D1D5DB;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Footer Responsive */
+
+@media (max-width: 768px) {
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .footer {
+        text-align: center;
+        padding: 55px 0 20px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-brand p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+
+}
+
+/* ==============================
+   CHRISTMAS COUNTDOWN LIGHTS
+============================== */
+
+.christmas-lights {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 55px;
+    padding: 10px 0;
+}
+
+.christmas-lights span {
+    width: 13px;
+    height: 20px;
+    display: block;
+    border-radius: 50% 50% 45% 45%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: lightGlow 1s ease-in-out infinite alternate;
+}
+
+.christmas-lights span:nth-child(2n) {
+    background: #ef4444;
+    box-shadow: 0 0 12px #ef4444;
+    animation-delay: 0.3s;
+}
+
+.christmas-lights span:nth-child(3n) {
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8;
+    animation-delay: 0.6s;
+}
+
+.christmas-lights span:nth-child(4n) {
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+    animation-delay: 0.9s;
+}
+
+@keyframes lightGlow {
+    from {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-lights {
+        gap: 15px;
+    }
+}
+
+/* ==============================
+   TABLET COUNTDOWN FIX
+============================== */
+
+@media (min-width: 481px) and (max-width: 992px) {
+
+    .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+    }
+
+    .countdown-box {
+        width: auto;
+        min-width: 0;
+        padding: 22px 8px;
+    }
+
+    .countdown-box span {
+        font-size: 32px;
+    }
+
+    .countdown-box small {
+        font-size: 12px;
+    }
+}
